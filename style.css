@@ -1,0 +1,300 @@
+/* =============================================
+   style.css — 0/1 Knapsack Solver UI
+   Clean, minimal, student-friendly design
+   ============================================= */
+
+/* ----- CSS Variables ----- */
+:root {
+  --primary:   #2563eb;
+  --primary-d: #1d4ed8;
+  --success:   #16a34a;
+  --danger:    #dc2626;
+  --bg:        #f1f5f9;
+  --card-bg:   #ffffff;
+  --border:    #e2e8f0;
+  --text:      #1e293b;
+  --muted:     #64748b;
+  --radius:    12px;
+  --shadow:    0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* ----- Reset ----- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----- Header ----- */
+header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  color: white;
+  padding: 24px 32px;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo { font-size: 3rem; }
+
+header h1 { font-size: 1.75rem; font-weight: 700; }
+
+.subtitle { font-size: 0.9rem; opacity: 0.85; margin-top: 4px; }
+
+/* ----- Main container ----- */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ----- Info card ----- */
+.info-card {
+  background: #eff6ff;
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  color: #1e40af;
+}
+
+/* ----- Generic card ----- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  border: 1px solid var(--border);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: var(--primary);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin: 20px 0 12px;
+  color: var(--text);
+}
+
+/* ----- Capacity row ----- */
+.capacity-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.capacity-row label { font-weight: 600; }
+
+.capacity-row input {
+  width: 120px;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color .2s;
+}
+
+.capacity-row input:focus { border-color: var(--primary); }
+
+/* ----- Table ----- */
+.table-wrapper { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: .5px;
+}
+
+tbody tr:hover { background: #f8fafc; }
+
+tfoot td {
+  font-weight: 700;
+  background: #f0fdf4;
+  color: var(--success);
+}
+
+/* Table inputs */
+td input[type="text"],
+td input[type="number"] {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #f8fafc;
+  transition: border-color .2s, background .2s;
+}
+
+td input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+}
+
+/* ----- Buttons ----- */
+.btn-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 11px 26px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-solve {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+}
+
+.btn-solve:hover { background: var(--primary-d); box-shadow: 0 4px 14px rgba(37,99,235,0.4); }
+
+.btn-reset {
+  background: #f1f5f9;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.btn-reset:hover { background: #e2e8f0; }
+
+/* ----- Stats row ----- */
+.stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  flex: 1;
+  min-width: 120px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-box.highlight {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--success);
+}
+
+.stat-box:not(.highlight) .stat-value { color: var(--primary); }
+
+/* ----- Result card animation ----- */
+#resultCard {
+  animation: fadeIn .4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Selected row highlight */
+.selected-row { background: #f0fdf4 !important; }
+
+/* ----- Algorithm card ----- */
+.algo-card { background: #fafafa; }
+
+.algo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.algo-grid h4 {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.algo-grid p { font-size: 0.88rem; color: var(--muted); }
+
+.algo-grid code {
+  background: #e8f0fe;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85em;
+}
+
+/* ----- Footer ----- */
+footer {
+  text-align: center;
+  padding: 18px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 600px) {
+  header h1  { font-size: 1.25rem; }
+  .logo      { font-size: 2rem; }
+  .btn-row   { flex-direction: column; }
+  .stats-row { flex-direction: column; }
+}
