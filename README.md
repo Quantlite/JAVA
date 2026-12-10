@@ -2,7 +2,7 @@
 
 > A Java + Web project that solves the classic 0/1 Knapsack Problem using Dynamic Programming, with a clean interactive web interface.
 
-**Author:** Rithish K | **Reg No:** 711524BCS143 | **Course:** Java Programming
+**Author:** Rithish K | **Course:** Java Programming
 
 ---
 

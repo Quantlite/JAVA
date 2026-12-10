@@ -15,7 +15,7 @@ import java.io.PrintWriter;
  *
  * Endpoint : POST /knapsack
  *
- * Author : Rithish K | Reg: 711524BCS143
+ * Author : Rithish K
  */
 @WebServlet("/knapsack")
 public class KnapsackServlet extends HttpServlet {
